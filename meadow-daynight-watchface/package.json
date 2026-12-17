@@ -1,0 +1,10 @@
+{
+  "name": "meadow-daynight-watchface",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anime Day/Night Meadow Watchface for Amazfit Active 2 (Zepp OS)",
+  "scripts": {
+    "dev": "zeus dev",
+    "build": "zeus build"
+  }
+}

@@ -121,28 +121,45 @@ WatchFace({
       show_level: show_level.ONLY_NORMAL
     })
 
-    // Live updates
-    this.time.onPerMinute(() => {
+    const updateTime = () => {
       const nextTime = formatTime(this.time)
       timeWidget.setProperty(prop.TEXT, nextTime)
       aodTimeWidget.setProperty(prop.TEXT, nextTime)
       dateWidget.setProperty(prop.TEXT, formatDate(this.time))
-    })
+    }
 
-    this._onBatteryChange = () => {
+    const updateBattery = () => {
       batWidget.setProperty(prop.TEXT, `BAT ${this.battery.getCurrent()}%`)
     }
-    this.battery.onChange(this._onBatteryChange)
 
-    this._onStepChange = () => {
+    const updateStep = () => {
       stepWidget.setProperty(prop.TEXT, `${this.step.getCurrent()} ST`)
     }
-    this.step.onChange(this._onStepChange)
 
-    this._onHrChange = () => {
+    const updateHr = () => {
       const hr = this.heartRate.getCurrent() || this.heartRate.getLast() || '--'
       hrWidget.setProperty(prop.TEXT, `${hr} BPM`)
     }
+
+    // Live updates & immediate sync when waking up / returning to watchface
+    this.time.onPerMinute(updateTime)
+
+    createWidget(widget.WIDGET_DELEGATE, {
+      resume_call: () => {
+        updateTime()
+        updateBattery()
+        updateStep()
+        updateHr()
+      }
+    })
+
+    this._onBatteryChange = updateBattery
+    this.battery.onChange(this._onBatteryChange)
+
+    this._onStepChange = updateStep
+    this.step.onChange(this._onStepChange)
+
+    this._onHrChange = updateHr
     this.heartRate.onCurrentChange(this._onHrChange)
   },
 
