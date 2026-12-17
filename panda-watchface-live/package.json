@@ -1,0 +1,10 @@
+{
+  "name": "panda-watchface-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Animated Panda Watchface for Amazfit Active 2 (Zepp OS)",
+  "scripts": {
+    "dev": "zeus dev",
+    "build": "zeus build"
+  }
+}

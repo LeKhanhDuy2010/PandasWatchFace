@@ -1,0 +1,52 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1084202,
+    "appName": "Panda Live",
+    "appType": "watchface",
+    "version": {
+      "code": 1,
+      "name": "1.0.0"
+    },
+    "vender": "louis",
+    "description": "Animated AMOLED Panda Watchface for Amazfit Active 2",
+    "icon": "icon.png"
+  },
+  "permissions": [
+    "data:user.hd.step",
+    "data:user.hd.heart_rate"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.0.0",
+      "target": "3.0.0",
+      "minVersion": "3.0.0"
+    }
+  },
+  "targets": {
+    "active2_round": {
+      "module": {
+        "watchface": {
+          "path": "watchface/index"
+        }
+      },
+      "platforms": [
+        { "deviceSource": 8913152 },
+        { "deviceSource": 8913153 },
+        { "deviceSource": 8913155 },
+        { "deviceSource": 8913159 },
+        { "deviceSource": 10092800 },
+        { "deviceSource": 10092801 },
+        { "deviceSource": 10092803 },
+        { "deviceSource": 10092807 }
+      ],
+      "designWidth": 466
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Panda Live"
+    }
+  },
+  "defaultLanguage": "en-US"
+}
